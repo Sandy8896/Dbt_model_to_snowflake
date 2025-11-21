@@ -1,0 +1,45 @@
+version: 2
+
+sources:
+  - name: test
+    schema: test
+    description: "Source schema that contains the raw employee table."
+    tables:
+      - name: employee
+        description: "Raw employee details stored in the test schema."
+
+models:
+  - name: stg_employee
+    description: "Staging model that standardizes employee data from the test.employee table."
+    columns:
+      - name: emp_id
+        description: "Unique identifier for each employee."
+        tests:
+          - not_null
+          - unique
+
+      - name: first_name
+        description: "Employee first name."
+
+      - name: last_name
+        description: "Employee last name."
+
+      - name: dept_id
+        description: "Department ID to which the employee belongs."
+
+      - name: job_title
+        description: "Role or designation of the employee."
+
+      - name: salary
+        description: "Employee salary."
+
+      - name: hire_date
+        description: "Employee joining date."
+
+      - name: email
+        description: "Employee email ID."
+        tests:
+          - not_null
+
+      - name: status
+        description: "Employment status such as Active or Inactive."
